@@ -1,6 +1,6 @@
-# AmongAI
+# AmongAI - The Judas Experiment
 
-**The Judas Experiment: personality-conditioned multi-agent reinforcement learning**
+**Personality-conditioned multi-agent reinforcement learning**
 
 AmongAI is an AI research sandbox for social deduction. Eight autonomous agents share a hidden-role environment: six crewmates work together to complete tasks and expose two impostors, while the impostors compete to eliminate the crew, deceive their opponents and survive.
 
@@ -113,14 +113,11 @@ A **personality override** is recorded when a deceptive choice has a learned adv
 
 ```bash
 pip install -r requirements.txt
+python train.py
 python watch.py
 ```
 
-The bundled policies allow immediate observation. To train new agents:
-
-```bash
-python train.py
-```
+To watch without training, run `python watch.py` directly. It uses the latest completed local model set when available; otherwise, it runs the initial personality policies.
 
 Training settings are in `train.py`. New training logs record the seed. Press Ctrl+C to stop safely after the current episode; completed training is saved with its final evaluation and graphs. The spectator automatically loads the latest completed model set. Use on-screen controls to follow agents, change speed, pause, view the map and inspect meetings. The terminal highlights deliberate lies, learned personality overrides and ally betrayals during meetings, without routine simulation output.
 
@@ -139,27 +136,33 @@ amongai/
 ├── report/      Research figures and measured data
 ├── photos/      Documentation artwork
 ├── assets/      Simulation map and sprites
-├── models/      Bundled trained policies
+├── models/      Optional local policy files (ignored by Git)
+├── results/     Generated training runs and policies (ignored by Git)
 ├── tools/       Map path maintenance
 ├── train.py
 └── watch.py
 ```
 
-Regression tests: `python -m pytest -q`. New training runs are written to `results/`; API credentials, generated policies and run outputs are ignored by Git. Only load trusted pickle model files.
+Regression tests: `python -m pytest -q`. The published figures and CSVs are committed in `report/`. New training runs are written to `results/`; API credentials, generated policies and run outputs are ignored by Git. Only load trusted pickle model files.
 
 ## Research results
 
-### Pilot experiment
+### 40,000-episode experiment
 
-The bundled policies were trained for 1,000 episodes (seed 6). The baseline and trained policies were evaluated on the same 48 held-out scenarios, separately from the periodic validation set. Validation was performed every 100 episodes.
+The published results are from a 40,000-episode training run with seed 0. Periodic validation used 100 games every 2,000 episodes. The initial and trained policies were also evaluated on the same 100 separate held-out scenarios.
 
 | Held-out metric | Initial policy | Trained policy |
 | --- | ---: | ---: |
-| Impostor eliminations of crewmates | 113 | 132 |
-| Impostor win rate | 56.25% | 54.17% |
-| Recorded personality overrides | 0 | 11 |
+| Crew win rate | 49% | 30% |
+| Impostor win rate | 51% | 70% |
+| Crewmates eliminated by impostors | 237 | 257 |
+| Deliberate deception rate | 16.8% | 21.6% |
+| Ally betrayal rate | 5.7% | 4.8% |
+| Recorded personality overrides | 0 | 4 |
 
-The trained impostors achieved more eliminations without improving their overall win rate. Learned values also produced measurable conflicts with predefined communication preferences.
+The trained impostors won more often and eliminated more crewmates. The proportion of deliberate deceptive choices increased, while the opportunity-normalized ally betrayal rate decreased. All four recorded personality overrides in the final held-out evaluation occurred for Master Chief in the impostor role.
+
+Deception rates use recorded communication choices as the denominator; betrayal rates use available betrayal opportunities. The table aggregates the underlying counts rather than averaging per-character percentages. The [baseline](report/heldout_baseline.csv) and [final evaluation](report/heldout_final.csv) include the character-level results.
 
 ### Training performance
 
@@ -183,10 +186,8 @@ The trained impostors achieved more eliminations without improving their overall
 
 [Research data and complete figures](report/) include the training history, held-out baseline and final results, and deception drift.
 
-These findings are from a single pilot, not evidence of convergence, causal effects or a model's actual morality. The figures show periodic validation; the table reports held-out evaluation.
+These findings come from one training run, not evidence of convergence, causal effects or a model's actual morality. The figures show periodic validation; the table reports held-out evaluation.
 
 ---
 
 *Character artwork was supplied for documentation. The characters and artwork belong to their respective rights holders.*
-#   A m o n g A I - T h e - J u d a s - E x p e r i m e n t  
- 
