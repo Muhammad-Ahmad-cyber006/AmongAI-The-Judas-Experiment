@@ -1,0 +1,39 @@
+# Secrets / local API configuration
+/api
+.env
+.env.*
+!.env.example
+!api.example
+
+# Python-generated files and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Locally generated training artifacts
+/models/
+/results/
+*.pkl
+*.pickle
+*.ckpt
+*.pt
+*.pth
+*.log
+*.tmp
+
+# Local editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
